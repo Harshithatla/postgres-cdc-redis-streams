@@ -14,7 +14,7 @@ flowchart TD
     C -->|consumer group<br/>warehouse_consumer| D[consumer.py<br/>single process<br/>batched idempotent upserts]
     D --> E[DuckDB mirror tables<br/>warehouse.duckdb]
     F[load_generator.py<br/>single process] -->|24,000 inserts| A
-    G[lag_sampler.py] -.samples every 0.5s.-> C
+    G[lag_sampler.py] -. "samples every 500ms" .-> C
 ```
 
 Every box is one OS process on one machine. No cluster, no multi-node
